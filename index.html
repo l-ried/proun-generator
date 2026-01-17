@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proun Generator – El Lissitzky Inspired</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="title">
+      <h1>Proun Generator</h1>
+      <p>El Lissitzky–inspired vector compositions. Shuffle to explore Constructivist space.</p>
+    </div>
+    <div class="controls">
+      <label class="seed-label">Seed
+        <input id="seedInput" type="text" placeholder="random" spellcheck="false">
+      </label>
+      <label>Complexity
+        <input id="shapeCount" type="range" min="0" max="10" value="5">
+      </label>
+      <label>Scale
+        <input id="scaleRange" type="range" min="70" max="140" value="100">
+      </label>
+      <label>3D Depth
+        <input id="depthRange" type="range" min="0" max="2" step="0.1" value="1">
+      </label>
+      <label class="checkbox-label">
+        <input id="coloredEdges" type="checkbox"> Colored 3D edges
+      </label>
+      <label>Palette
+        <select id="paletteSelect">
+          <option value="random">Random</option>
+          <option value="p0">Warm Stone</option>
+          <option value="p1">Cool Charcoal</option>
+          <option value="p2">Earth & Umber</option>
+          <option value="p3">Ash & Steel</option>
+          <option value="custom">Custom (comma hex)</option>
+        </select>
+      </label>
+      <label class="custom-palette">Custom colors
+        <input id="customPalette" type="text" placeholder="#0b0b0b,#f5f1e6,#d63b2a" spellcheck="false">
+      </label>
+      <button id="regen">Regenerate</button>
+      <button id="download">Download SVG</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="canvas-wrap">
+      <svg id="artboard" viewBox="0 0 1200 800" role="img" aria-label="Generated composition"></svg>
+    </section>
+    <aside class="palette">
+      <div class="palette-title">Palette</div>
+      <div id="swatches" class="swatches"></div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>Inspired by El Lissitzky's Proun works — pure geometry, spatial ambiguity, and bold contrasts.</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

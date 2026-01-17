@@ -1,0 +1,200 @@
+:root {
+  --bg: #f7f3ec;
+  --ink: #0c0c0c;
+  --text: #1c1c1c;
+  --muted: #7a7468;
+  --accent: #d63b2a;
+  --panel: rgba(255, 255, 255, 0.9);
+  --border: rgba(0, 0, 0, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 20% 20%, #ffffff 0%, #f6f2e9 45%, #f3efe6 100%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  z-index: 10;
+}
+
+.title h1 {
+  margin: 0 0 0.25rem;
+  letter-spacing: 0.05em;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+}
+
+.title p { margin: 0; color: #4a463f; }
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  color: #4a463f;
+  gap: 0.35rem;
+}
+
+.controls input[type="text"],
+.controls input[type="range"],
+.controls select {
+  accent-color: var(--ink);
+}
+
+.controls input[type="text"] {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 110px;
+  background: #fff;
+  font-size: 0.95rem;
+}
+
+.controls select {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.95rem;
+  min-width: 150px;
+}
+
+.custom-palette input {
+  min-width: 170px;
+}
+
+.controls button {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.controls button:hover { transform: translateY(-1px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+.controls button:active { transform: translateY(0); box-shadow: none; }
+
+.checkbox-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: #4a463f;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--ink);
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem 2rem;
+}
+
+.canvas-wrap {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 25px 80px rgba(0,0,0,0.08);
+  padding: 1rem;
+  position: relative;
+}
+
+#artboard {
+  width: 100%;
+  height: 70vh;
+  background: var(--bg);
+  border-radius: 12px;
+}
+
+.light-handle {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff 0%, #ffe066 60%, #ffcc00 100%);
+  border: 2px solid rgba(0,0,0,0.15);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+  cursor: grab;
+  z-index: 20;
+  top: 40px;
+  right: 60px;
+}
+
+.light-handle:active { cursor: grabbing; }
+
+.palette {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.06);
+}
+
+.palette-title { font-weight: 700; margin-bottom: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.9rem; }
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 0.5rem;
+}
+
+.swatch {
+  border-radius: 10px;
+  height: 48px;
+  border: 1px solid rgba(0,0,0,0.08);
+  position: relative;
+}
+
+.swatch span {
+  position: absolute;
+  bottom: 6px; right: 6px;
+  background: rgba(255,255,255,0.85);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  color: #333;
+}
+
+footer {
+  padding: 0.5rem 2rem 1.5rem;
+  color: #6a6459;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 980px) {
+  main { grid-template-columns: 1fr; }
+  header { flex-direction: column; align-items: flex-start; }
+  .controls { width: 100%; }
+}
